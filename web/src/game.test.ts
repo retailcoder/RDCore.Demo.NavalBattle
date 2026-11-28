@@ -39,6 +39,12 @@ describe('applyEvent', () => {
     expect(readyClicked(view)).toBe(view);
   });
 
+  it('a new game shows Ready, as its window opens, and a ready event hides it', () => {
+    const view = newGameView();
+    expect(view.readyVisible).toBe(true);
+    expect(applyEvent(view, event(1, 'ready', { Visible: false })).readyVisible).toBe(false);
+  });
+
   it('endGame ends the game, and hides Ready', () => {
     const view = applyEvent(applyEvent(newGameView(), event(1, 'ready', { Visible: true })), event(2, 'endGame'));
     expect(view.phase).toBe('over');

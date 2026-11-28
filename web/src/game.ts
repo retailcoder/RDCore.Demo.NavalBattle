@@ -53,12 +53,12 @@ export const GridSize = 10;
 
 const openWater = (): string[][] => Array.from({ length: GridSize }, () => Array<string>(GridSize).fill(''));
 
-/** A game before its first event. */
+/** A game before its first event: its window as it opens, with Ready shown, which a `ready` event hides or shows again. */
 export function newGameView(names: [string, string] = ['', '']): GameView {
   return {
     names,
     status: '',
-    readyVisible: false,
+    readyVisible: true,
     phase: 'setup',
     placementGrid: 0,
     grids: { 1: openWater(), 2: openWater() },

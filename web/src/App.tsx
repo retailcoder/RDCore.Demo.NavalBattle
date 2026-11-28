@@ -36,7 +36,7 @@ const sleep = (milliseconds: number) => new Promise<void>(resolve => setTimeout(
 const messageOf = (error: unknown): string =>
   error instanceof GameRequestError
     ? error.refusal === 'gone' ? 'This game has ended: the server let go of it.'
-      : error.refusal === 'busy' ? 'The server keeps no more games just now. Try again in a moment.'
+      : error.refusal === 'busy' ? 'The server is keeping as many games as it can. Try again in a moment.'
       : error.message
     // a fetch that never reached the host.
     : 'The server cannot be reached.';

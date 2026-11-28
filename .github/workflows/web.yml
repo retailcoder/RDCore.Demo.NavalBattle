@@ -5,14 +5,16 @@
 #   2. `npm audit --audit-level=low`: a package with a known vulnerability of any severity, a transitive one included, fails the run. The fix is a
 #      version bump of the package.
 #   3. `npm test`, then `npm run build` (the type check, then the page in web/dist).
-# On a pull request, the dependency review fails when the pull request adds or bumps a package with a known vulnerability. It needs the repository's
-# dependency graph.
+# It runs on every push and pull request, and each Monday: an advisory published after the last push shows on main within a week. It needs no
+# repository setting.
 
 name: Web
 
 on:
   push:
   pull_request:
+  schedule:
+    - cron: '17 6 * * 1'
 
 permissions:
   contents: read
@@ -45,17 +47,3 @@ jobs:
 
       - name: Build
         run: npm run build
-
-  dependency-review:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Dependency review
-        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
-        with:
-          fail-on-severity: low

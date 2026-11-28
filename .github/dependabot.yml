@@ -1,4 +1,5 @@
-# Dependabot opens a pull request each week for each package of the web page (web/) and each action that has a newer version.
+# Dependabot opens pull requests each week for the packages of the web page (web/) and the actions that have a newer version: one per group below,
+# and one per package otherwise.
 version: 2
 updates:
   - package-ecosystem: npm

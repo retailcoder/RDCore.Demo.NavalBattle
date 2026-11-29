@@ -16,7 +16,7 @@ This repository holds the game's port to the [RDCore](https://github.com/rubberd
 
 ## Installation
 
-RD-VBA Naval Battle is in **pre-alpha** development. It plays in the RDForms window, and in the console where the window cannot open: a person against the computer, or the computer against itself.
+RD-VBA Naval Battle is in **pre-alpha** development. It plays in the RDForms window, in the console where the window cannot open, and in a web page: a person against the computer, or the computer against itself.
 
 There is no release: the game runs from this repository's source, with an `rdc` of the RDCore platform, as [Running the game](#running-the-game) says.
 
@@ -52,10 +52,29 @@ rdc run --unattended . --console --player1 merciless --player2 fairplay
 
 ![The game form, with the computer playing both grids: a hit makes the big duck of its ship dizzy.](./assets/game-form-screenshot.png)
 
+### In a web page
+
+The game also plays in a web page: a React front end in `web/`, over the game's controller, which [RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web) serves. Each game runs on a machine of its own, kept for it while it plays. It takes `rdc`, the RDCore.Web host (`RDCore.Web.Host`, built from the RDCore.Web repository) and [Node.js](https://nodejs.org/). From the folder of this repository:
+
+1. `rdc compose .` writes the game's program to `bin/Debug/NavalBattle.rdcomposition`.
+2. `npm install`, then `npm run build`, in `web/` writes the page to `web/dist/`.
+3. The host serves both:
+
+   ```
+   RDCore.Web.Host --RDWeb:Composition bin/Debug/NavalBattle.rdcomposition --webroot web/dist --urls http://localhost:5000
+   ```
+
+4. Open <http://localhost:5000>, pick who plays each grid, and click **New game**. The game plays as it does in its window. **Leave the game** ends it.
+
+A new game takes a few seconds to start while its machine loads the program. To work on the page, `npm run dev` in `web/` serves it at <http://localhost:5173> and passes its requests on to the host that `RDWEB_HOST` names, `http://localhost:5000` when it is not set. `npm test` runs the page's tests.
+
+The page calls the game's endpoints through a client typed by the host's OpenAPI document. When the controller's endpoints change, `npm run api` in `web/`, with the host running at `http://localhost:5000` and serving the document (`--RDWeb:OpenApi true` added to the command of step 3), writes their types to `web/src/schema.d.ts` again.
+
 ## See also
 
 - [RDCore](https://github.com/rubberduck-vba/RDCore): the platform, its runtime and its language server
 - [RDCore.Forms](https://github.com/rubberduck-vba/RDCore.Forms): RDForms, the form toolkit the game's window is shown with
+- [RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web): the web framework whose host serves the game's controller to its web page
 - [Code of Conduct](https://github.com/rubberduck-vba/RDCore/blob/main/CODE_OF_CONDUCT.md)
 - [Contributing](https://github.com/rubberduck-vba/RDCore/blob/main/CONTRIBUTING.md): open to individuals under the [RDCore CLA](https://github.com/rubberduck-vba/RDCore/blob/main/CLA.md), one signature for every RDCore repository; corporate contributions are planned
 

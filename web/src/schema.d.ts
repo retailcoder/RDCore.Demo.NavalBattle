@@ -13,7 +13,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Starts the game of a new key, with the given players picked, and answers its first events. */
+        /** Starts the game of a new key, with the given players picked, and answers its first events. */
         post: operations["GamesController_NewGame"];
         delete?: never;
         options?: never;
@@ -30,7 +30,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description The person clicked Ready: before the game, it starts with the players picked; once their ships are placed, the battle starts. */
+        /** The person clicked Ready: before the game, it starts with the players picked; once their ships are placed, the battle starts. */
         post: operations["GamesController_Ready"];
         delete?: never;
         options?: never;
@@ -47,7 +47,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description The person points at a cell: while they place their ships, the ship moves there. */
+        /** The person points at a cell: while they place their ships, the ship moves there. */
         post: operations["GamesController_Hover"];
         delete?: never;
         options?: never;
@@ -64,7 +64,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description The person right-clicks a cell: while they place their ships, the ship turns there. */
+        /** The person right-clicks a cell: while they place their ships, the ship turns there. */
         post: operations["GamesController_Turn"];
         delete?: never;
         options?: never;
@@ -81,7 +81,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description The person clicks a cell: while they place their ships, the ship goes there; in the battle, it is their shot, and the computer's turn that follows. */
+        /** The person clicks a cell: while they place their ships, the ship goes there; in the battle, it is their shot, and the computer's turn that follows. */
         post: operations["GamesController_Click"];
         delete?: never;
         options?: never;
@@ -96,7 +96,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description The events after the given since, for a page that reloads. */
+        /** The events after the given since, for a page that reloads. */
         get: operations["GamesController_Events"];
         put?: never;
         post?: never;
@@ -115,7 +115,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description The person leaves the game: the game is told, and the End statement ends the session, so the host lets go of the game's machine at once. */
+        /** The person leaves the game: the game is told, and the End statement ends the session, so the host lets go of the game's machine at once. */
         post: operations["GamesController_CloseGame"];
         delete?: never;
         options?: never;
@@ -630,26 +630,8 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description The request body is not valid JSON. */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["RDWeb.Problem"];
-                };
-            };
             /** @description No machine is kept under the key. */
             404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["RDWeb.Problem"];
-                };
-            };
-            /** @description The request body of this endpoint is JSON (application/json). */
-            415: {
                 headers: {
                     [name: string]: unknown;
                 };

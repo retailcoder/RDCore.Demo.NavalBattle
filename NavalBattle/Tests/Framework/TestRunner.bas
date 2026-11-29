@@ -48,7 +48,7 @@ End Sub
 '@Description("The number of tests.")
 Private Property Get TestCount() As Long
 Attribute TestCount.VB_Description = "The number of tests."
-    TestCount = 94
+    TestCount = 98
 End Property
 
 '@Description("The name of a test, by its number, and runs it where run is True.")
@@ -149,6 +149,10 @@ Attribute Test.VB_Description = "The name of a test, by its number, and runs it 
         Case 92: Test = "WindowViewTests.WindowFailingOnceOpen_RaisesTheGamesError": If run Then WindowViewTests.WindowFailingOnceOpen_RaisesTheGamesError
         Case 93: Test = "BoardInputTests.ShipPlacementRightClick_ItsClick_PlacesNothing": If run Then BoardInputTests.ShipPlacementRightClick_ItsClick_PlacesNothing
         Case 94: Test = "BoardInputTests.LeftClickAfterARightClick_PlacesTheShip": If run Then BoardInputTests.LeftClickAfterARightClick_PlacesTheShip
+        Case 95: Test = "WebGameWindowTests.NewGame_ItsEventsAreNumberedFromOne_AndTheQueueLetsGoOfThosePlayed": If run Then WebGameWindowTests.NewGame_ItsEventsAreNumberedFromOne_AndTheQueueLetsGoOfThosePlayed
+        Case 96: Test = "WebGameWindowTests.AGameTheComputerPlays_PlaysToItsEnd_InTheReadyThatStartsIt_WithItsPausesForThePage": If run Then WebGameWindowTests.AGameTheComputerPlays_PlaysToItsEnd_InTheReadyThatStartsIt_WithItsPausesForThePage
+        Case 97: Test = "WebGameWindowTests.APersonsClick_WhileTheyPlaceTheirShips_PlacesTheShip_AndTheirGridShowsIt": If run Then WebGameWindowTests.APersonsClick_WhileTheyPlaceTheirShips_PlacesTheShip_AndTheirGridShowsIt
+        Case 98: Test = "WebGameWindowTests.AClosedWindow_SaysSoOnce_AndTakesNoMoreClicks": If run Then WebGameWindowTests.AClosedWindow_SaysSoOnce_AndTakesNoMoreClicks
         Case Else: Test = vbNullString
     End Select
 End Function
@@ -196,6 +200,7 @@ Attribute EnterModule.VB_Description = "Cleans up the current module and initial
         Case "BoardSpritesTests": BoardSpritesTests.ModuleCleanup
         Case "BoardFormTests": BoardFormTests.ModuleCleanup
         Case "WindowViewTests": WindowViewTests.ModuleCleanup
+        Case "WebGameWindowTests": WebGameWindowTests.ModuleCleanup
     End Select
     this.CurrentModule = moduleName
     Select Case moduleName
@@ -209,5 +214,6 @@ Attribute EnterModule.VB_Description = "Cleans up the current module and initial
         Case "BoardSpritesTests": BoardSpritesTests.ModuleInitialize
         Case "BoardFormTests": BoardFormTests.ModuleInitialize
         Case "WindowViewTests": WindowViewTests.ModuleInitialize
+        Case "WebGameWindowTests": WebGameWindowTests.ModuleInitialize
     End Select
 End Sub

@@ -6,10 +6,11 @@ Attribute VB_Name = "WebGameWindow"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = False
-Attribute VB_Exposed = False
+Attribute VB_Exposed = True
 Attribute VB_Description = "A game window that a web page shows: each thing the window is told becomes an event of its queue, which the page plays, and what the person does in the page comes back as its Hover, RightClick, Click, Ready and Close. Nothing waits: a pause is an event the page waits at."
 '@Folder("NavalBattle.View.Window.Web")
 '@ModuleDescription("A game window that a web page shows: each thing the window is told becomes an event of its queue, which the page plays, and what the person does in the page comes back as its Hover, RightClick, Click, Ready and Close. Nothing waits: a pause is an event the page waits at.")
+'@Exposed
 Option Explicit
 Implements IGameWindow
 

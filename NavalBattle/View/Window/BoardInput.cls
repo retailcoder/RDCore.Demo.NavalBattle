@@ -5,11 +5,13 @@ END
 Attribute VB_Name = "BoardInput"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
-Attribute VB_PredeclaredId = False
-Attribute VB_Exposed = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = True
 Attribute VB_Description = "What the person does in a game window, sent to the view's events as the game's phase allows it: picking the players, placing ships, the Ready button, and firing. A locked grid, and the computer's turn, take no clicks. The window shows what this says: its status text, the Ready button, and the players once they are confirmed."
+'@PredeclaredId
 '@Folder("NavalBattle.View.Window")
 '@ModuleDescription("What the person does in a game window, sent to the view's events as the game's phase allows it: picking the players, placing ships, the Ready button, and firing. A locked grid, and the computer's turn, take no clicks. The window shows what this says: its status text, the Ready button, and the players once they are confirmed.")
+'@Exposed
 Option Explicit
 
 Private Enum BoardPhase
@@ -40,6 +42,18 @@ Public Event StatusChanged(ByVal text As String)
 Public Event ReadyShown(ByVal visible As Boolean)
 ' the players are confirmed: the window shows them, in place of its player pickers.
 Public Event PlayersConfirmed()
+
+'@Description("Use from the class' default instance to create the input of a game window, before the players are picked.")
+Public Function Create() As BoardInput
+Attribute Create.VB_Description = "Use from the class' default instance to create the input of a game window, before the players are picked."
+    With New BoardInput
+        Set Create = .Self
+    End With
+End Function
+
+Public Property Get Self() As BoardInput
+    Set Self = Me
+End Property
 
 '@Description("Where what the person does is sent: the adapter's events. Nothing once the window is closed.")
 Public Property Set Events(ByVal value As IGridViewEvents)

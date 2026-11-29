@@ -12,7 +12,7 @@ Public Sub CanAddShipInsideGridBoundaries_ReturnsTrue()
     Set position = GridCoord.Create(1, 1)
     
     Dim SUT As PlayerGrid
-    Set SUT = New PlayerGrid
+    Set SUT = PlayerGrid.Create(PlayerGrid1)
     
     Assert.IsTrue SUT.CanAddShip(position, Horizontal, 2)
 End Sub
@@ -24,7 +24,7 @@ Public Sub CanAddShipAtPositionZeroZero_ReturnsFalse()
     Set position = GridCoord.Create(0, 0)
     
     Dim SUT As PlayerGrid
-    Set SUT = New PlayerGrid
+    Set SUT = PlayerGrid.Create(PlayerGrid1)
     
     Assert.IsFalse SUT.CanAddShip(position, Horizontal, 2)
 End Sub
@@ -38,7 +38,7 @@ Public Sub CanAddShipGivenInterectingShips_ReturnsFalse()
     Set Ship2 = Ship.Create(ShipType.Dreadnought, Vertical, GridCoord.Create(2, 1))
     
     Dim SUT As PlayerGrid
-    Set SUT = New PlayerGrid
+    Set SUT = PlayerGrid.Create(PlayerGrid1)
     
     SUT.AddShip Ship1
     Assert.IsFalse SUT.CanAddShip(Ship2.GridPosition, Ship2.Orientation, Ship2.Size)
@@ -56,7 +56,7 @@ Public Sub AddingSameShipTypeTwice_Throws()
     Set Ship2 = Ship.Create(ShipType.Dreadnought, Horizontal, GridCoord.Create(5, 5))
     
     Dim SUT As PlayerGrid
-    Set SUT = New PlayerGrid
+    Set SUT = PlayerGrid.Create(PlayerGrid1)
     
     SUT.AddShip Ship1
     SUT.AddShip Ship2
@@ -83,7 +83,7 @@ Public Sub AddingShipOutsideGridBoundaries_Throws()
     Set Ship1 = Ship.Create(ShipType.Dreadnought, Horizontal, GridCoord.Create(0, 0))
     
     Dim SUT As PlayerGrid
-    Set SUT = New PlayerGrid
+    Set SUT = PlayerGrid.Create(PlayerGrid1)
     
     SUT.AddShip Ship1
 
@@ -109,7 +109,7 @@ Public Sub TryHitKnownState_Throws()
     Set position = GridCoord.Create(1, 1)
     
     Dim SUT As PlayerGrid
-    Set SUT = New PlayerGrid
+    Set SUT = PlayerGrid.Create(PlayerGrid1)
     SUT.AddShip Ship.Create(ShipType.Dreadnought, Horizontal, position)
     
     SUT.TryHit position
@@ -139,7 +139,7 @@ Public Sub TryHitMiss_SetsPreviousMissState()
     Set badPosition = position.Offset(5, 5)
     
     Dim SUT As PlayerGrid
-    Set SUT = New PlayerGrid
+    Set SUT = PlayerGrid.Create(PlayerGrid1)
     SUT.AddShip Ship.Create(ShipType.Dreadnought, Horizontal, position)
     
     SUT.TryHit badPosition
@@ -156,7 +156,7 @@ Public Sub TryHitSuccess_SetsPreviousHitState()
     Set position = GridCoord.Create(1, 1)
     
     Dim SUT As PlayerGrid
-    Set SUT = New PlayerGrid
+    Set SUT = PlayerGrid.Create(PlayerGrid1)
     SUT.AddShip Ship.Create(ShipType.Dreadnought, Horizontal, position)
     
     SUT.TryHit position
@@ -171,7 +171,7 @@ Public Sub TryHitSuccess_ReturnsHit()
     Set position = GridCoord.Create(1, 1)
     
     Dim SUT As PlayerGrid
-    Set SUT = New PlayerGrid
+    Set SUT = PlayerGrid.Create(PlayerGrid1)
     SUT.AddShip Ship.Create(ShipType.Dreadnought, Horizontal, position)
     
     Assert.AreEqual AttackResult.Hit, SUT.TryHit(position)
@@ -186,7 +186,7 @@ Public Sub TryHitMisses_ReturnsMiss()
     Set badPosition = position.Offset(5, 5)
     
     Dim SUT As PlayerGrid
-    Set SUT = New PlayerGrid
+    Set SUT = PlayerGrid.Create(PlayerGrid1)
     SUT.AddShip Ship.Create(ShipType.Dreadnought, Horizontal, position)
     
     Assert.AreEqual AttackResult.Miss, SUT.TryHit(badPosition)
@@ -197,7 +197,7 @@ Public Sub GridInitialState_UnknownState()
     Const expected = GridState.Unknown
     
     Dim SUT As PlayerGrid
-    Set SUT = New PlayerGrid
+    Set SUT = PlayerGrid.Create(PlayerGrid1)
     
     Dim actual As GridState
     actual = SUT.State(GridCoord.Create(1, 1))
@@ -211,7 +211,7 @@ Public Sub GivenAdjacentShip_HasRightAdjacentShipReturnsTrue()
     Set position = GridCoord.Create(2, 2)
     
     Dim SUT As PlayerGrid
-    Set SUT = New PlayerGrid
+    Set SUT = PlayerGrid.Create(PlayerGrid1)
     
     SUT.AddShip Ship.Create(ShipType.Dreadnought, Horizontal, position)
     
@@ -224,7 +224,7 @@ Public Sub GivenAdjacentShip_HasLeftAdjacentShipReturnsTrue()
     Set position = GridCoord.Create(2, 1)
     
     Dim SUT As PlayerGrid
-    Set SUT = New PlayerGrid
+    Set SUT = PlayerGrid.Create(PlayerGrid1)
     
     SUT.AddShip Ship.Create(ShipType.Dreadnought, Horizontal, position)
     
@@ -237,7 +237,7 @@ Public Sub GivenAdjacentShip_HasDownAdjacentShipReturnsTrue()
     Set position = GridCoord.Create(2, 2)
     
     Dim SUT As PlayerGrid
-    Set SUT = New PlayerGrid
+    Set SUT = PlayerGrid.Create(PlayerGrid1)
     
     SUT.AddShip Ship.Create(ShipType.Dreadnought, Horizontal, position)
     
@@ -250,7 +250,7 @@ Public Sub GivenAdjacentShip_HasUpAdjacentShipReturnsTrue()
     Set position = GridCoord.Create(2, 2)
     
     Dim SUT As PlayerGrid
-    Set SUT = New PlayerGrid
+    Set SUT = PlayerGrid.Create(PlayerGrid1)
     
     SUT.AddShip Ship.Create(ShipType.Dreadnought, Horizontal, position)
     
@@ -263,7 +263,7 @@ Public Sub GivenAdjacentShipAtHorizontalTipEnd_ReturnsTrue()
     Set position = GridCoord.Create(10, 4)
     
     Dim SUT As PlayerGrid
-    Set SUT = New PlayerGrid
+    Set SUT = PlayerGrid.Create(PlayerGrid1)
     
     SUT.AddShip Ship.Create(ShipType.Carrier, Vertical, position)
     
@@ -276,7 +276,7 @@ Public Sub GivenAdjacentShipAtVerticalTipEnd_ReturnsTrue()
     Set position = GridCoord.Create(6, 7)
     
     Dim SUT As PlayerGrid
-    Set SUT = New PlayerGrid
+    Set SUT = PlayerGrid.Create(PlayerGrid1)
     
     SUT.AddShip Ship.Create(ShipType.Dreadnought, Horizontal, position)
     
@@ -289,7 +289,7 @@ Public Sub GivenTwoSideBySideHits_GetHitAreaReturnsTwoItems()
     Const expected As Long = 2
 
     Dim SUT As PlayerGrid
-    Set SUT = New PlayerGrid
+    Set SUT = PlayerGrid.Create(PlayerGrid1)
     
     SUT.AddShip Ship.Create(ShipType.Carrier, Horizontal, GridCoord.Create(1, 1))
     SUT.TryHit GridCoord.Create(1, 1)
@@ -307,7 +307,7 @@ End Sub
 '@TestMethod
 Public Sub GivenSunkHorizontalShip_IsSunkenOnEveryCell()
     Dim SUT As PlayerGrid
-    Set SUT = New PlayerGrid
+    Set SUT = PlayerGrid.Create(PlayerGrid1)
     SUT.AddShip Ship.Create(ShipType.Dreadnought, Horizontal, GridCoord.Create(2, 3))
 
     Dim currentX As Long
@@ -323,7 +323,7 @@ End Sub
 '@TestMethod
 Public Sub GivenSunkVerticalShip_IsSunkenOnEveryCell()
     Dim SUT As PlayerGrid
-    Set SUT = New PlayerGrid
+    Set SUT = PlayerGrid.Create(PlayerGrid1)
     SUT.AddShip Ship.Create(ShipType.Cruiser, Vertical, GridCoord.Create(6, 4))
 
     Dim currentY As Long

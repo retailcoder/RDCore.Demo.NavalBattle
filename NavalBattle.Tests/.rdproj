@@ -1,0 +1,72 @@
+{
+  "Version": "1.3",
+  "Configuration": [],
+  "ProjectInfo": {
+    "Name": "NavalBattle.Tests",
+    "Modules": [
+      {
+        "RelativeUri": "PlayerGridTests.bas"
+      },
+      {
+        "RelativeUri": "ShipTests.bas"
+      },
+      {
+        "RelativeUri": "BoardLayoutTests.bas"
+      },
+      {
+        "RelativeUri": "BoardInputTests.bas"
+      },
+      {
+        "RelativeUri": "BoardSpritesTests.bas"
+      },
+      {
+        "RelativeUri": "BoardFormTests.bas"
+      },
+      {
+        "RelativeUri": "CommandLineSwitchesTests.bas"
+      },
+      {
+        "RelativeUri": "GameControllerTests.bas"
+      },
+      {
+        "RelativeUri": "PlayerChoicesTests.bas"
+      },
+      {
+        "RelativeUri": "Doubles/ScriptedPlayer.cls"
+      },
+      {
+        "RelativeUri": "Doubles/ScriptedPlayerFactory.cls"
+      },
+      {
+        "RelativeUri": "Doubles/SinkRecorderView.cls"
+      },
+      {
+        "RelativeUri": "Doubles/BoardInputRecorder.cls"
+      },
+      {
+        "RelativeUri": "Doubles/EdgeRandomizer.cls"
+      },
+      {
+        "RelativeUri": "Doubles/FailingWindow.cls"
+      },
+      {
+        "RelativeUri": "WindowViewTests.bas"
+      },
+      {
+        "RelativeUri": "WebGameWindowTests.bas"
+      }
+    ],
+    "References": [
+      {
+        "Name": "RDTest"
+      },
+      {
+        "Name": "NavalBattle",
+        "IsProject": true
+      }
+    ],
+    "OtherFiles": [],
+    "Folders": [],
+    "PrecompilerConstants": {}
+  }
+}

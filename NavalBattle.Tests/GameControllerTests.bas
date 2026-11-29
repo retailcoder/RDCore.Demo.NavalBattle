@@ -22,7 +22,7 @@ Public Sub ComputerVsComputer_OnSinkNamesEachSunkShip()
     Set players = New ScriptedPlayerFactory
 
     Dim controller As IGameController
-    Set controller = StandardGameController.Create(GridViewAdapter.Create(view), New GameRandomizer, players)
+    Set controller = StandardGameController.Create(GridViewAdapter.Create(view), GameRandomizer.Create, players)
     controller.NewGame
     view.ViewEvents.CreatePlayer PlayerGrid1, ComputerControlled, MercilessAI
     view.ViewEvents.CreatePlayer PlayerGrid2, ComputerControlled, MercilessAI
@@ -49,7 +49,7 @@ Public Sub ComputerVsComputer_EachSinkingIsReportedWithTheShotThatSankTheShip()
     Set players = New ScriptedPlayerFactory
 
     Dim controller As IGameController
-    Set controller = StandardGameController.Create(GridViewAdapter.Create(view), New GameRandomizer, players)
+    Set controller = StandardGameController.Create(GridViewAdapter.Create(view), GameRandomizer.Create, players)
     controller.NewGame
     view.ViewEvents.CreatePlayer PlayerGrid1, ComputerControlled, MercilessAI
     view.ViewEvents.CreatePlayer PlayerGrid2, ComputerControlled, MercilessAI
@@ -71,7 +71,7 @@ Public Sub ComputerVsComputer_BothGridsStayLocked()
     Dim view As SinkRecorderView
     Set view = New SinkRecorderView
     Dim controller As IGameController
-    Set controller = StandardGameController.Create(GridViewAdapter.Create(view), New GameRandomizer, New ScriptedPlayerFactory)
+    Set controller = StandardGameController.Create(GridViewAdapter.Create(view), GameRandomizer.Create, New ScriptedPlayerFactory)
     controller.NewGame
     view.ViewEvents.CreatePlayer PlayerGrid1, ComputerControlled, MercilessAI
     view.ViewEvents.CreatePlayer PlayerGrid2, ComputerControlled, MercilessAI
@@ -109,7 +109,7 @@ End Sub
 ' a game of a person on grid 1 against the computer, with no pause before the computer's shots; the person has placed nothing yet.
 Private Function StartPersonVsComputer() As SinkRecorderView
     Dim randomizer As IRandomizer
-    Set randomizer = New GameRandomizer
+    Set randomizer = GameRandomizer.Create
     Dim view As SinkRecorderView
     Set view = New SinkRecorderView
     Dim controller As IGameController

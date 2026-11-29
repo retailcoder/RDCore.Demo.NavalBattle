@@ -5,11 +5,13 @@ END
 Attribute VB_Name = "BoardSprites"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
-Attribute VB_PredeclaredId = False
-Attribute VB_Exposed = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = True
 Attribute VB_Description = "What each cell of a game window's grids shows: a duck, a hit duck in red, a miss or a dizzy duck, by its sprite's name, and the colour it shows instead where the sprites cannot be read. It knows which hit ship is dizzy, which cell squeaks, which sunk ships are done sinking, and which grid's fleet the fleet status shows."
+'@PredeclaredId
 '@Folder("NavalBattle.View.Window")
 '@ModuleDescription("What each cell of a game window's grids shows: a duck, a hit duck in red, a miss or a dizzy duck, by its sprite's name, and the colour it shows instead where the sprites cannot be read. It knows which hit ship is dizzy, which cell squeaks, which sunk ships are done sinking, and which grid's fleet the fleet status shows.")
+'@Exposed
 Option Explicit
 
 ' the sprites, PNG files in assets/sprites, see-through around the picture; the ducks are named by DuckSprite and RedDuckSprite.
@@ -45,6 +47,18 @@ Private this As TSprites
 Private Sub Class_Initialize()
     Set this.SunkShipKeys = New Collection
 End Sub
+
+'@Description("Use from the class' default instance to create the sprites of a game window, before any grid is painted.")
+Public Function Create() As BoardSprites
+Attribute Create.VB_Description = "Use from the class' default instance to create the sprites of a game window, before any grid is painted."
+    With New BoardSprites
+        Set Create = .Self
+    End With
+End Function
+
+Public Property Get Self() As BoardSprites
+    Set Self = Me
+End Property
 
 '@Description("The names of every sprite a cell can show, on a grid or in the fleet status.")
 Public Function Names() As Variant

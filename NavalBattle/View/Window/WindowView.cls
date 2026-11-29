@@ -6,10 +6,11 @@ Attribute VB_Name = "WindowView"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
-Attribute VB_Exposed = False
+Attribute VB_Exposed = True
 Attribute VB_Description = "An implementation of IGridViewCommands that plays the game in a game window: the commands paint its grids and status line, and what the person does in it is sent to the adapter."
 '@Folder("NavalBattle.View.Window")
 '@ModuleDescription("An implementation of IGridViewCommands that plays the game in a game window: the commands paint its grids and status line, and what the person does in it is sent to the adapter.")
+'@Exposed
 '@PredeclaredId
 Option Explicit
 Implements IGridViewCommands

@@ -6,10 +6,11 @@ Attribute VB_Name = "IGameWindow"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = False
-Attribute VB_Exposed = False
+Attribute VB_Exposed = True
 Attribute VB_Description = "A window the game is played in: its two grids, a player picker under each, a status line and a Ready button. WindowView paints it, and what the person does in it is sent to the view's events."
 '@Folder("NavalBattle.View.Window")
 '@ModuleDescription("A window the game is played in: its two grids, a player picker under each, a status line and a Ready button. WindowView paints it, and what the person does in it is sent to the view's events.")
+'@Exposed
 '@Interface
 Option Explicit
 

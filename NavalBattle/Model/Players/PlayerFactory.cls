@@ -6,10 +6,11 @@ Attribute VB_Name = "PlayerFactory"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
-Attribute VB_Exposed = False
+Attribute VB_Exposed = True
 Attribute VB_Description = "A concrete implementation for the IPlayer abstract factory."
 '@Folder("NavalBattle.Model.Players")
 '@ModuleDescription("A concrete implementation for the IPlayer abstract factory.")
+'@Exposed
 '@PredeclaredId
 Option Explicit
 

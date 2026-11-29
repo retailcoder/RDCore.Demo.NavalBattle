@@ -6,9 +6,10 @@ Attribute VB_Name = "GameRandomizer"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
-Attribute VB_Exposed = False
+Attribute VB_Exposed = True
 '@PredeclaredId
 '@Folder("NavalBattle.Model.Random")
+'@Exposed
 
 'Private Const ThresholdNever As Single = 0
 Private Const ThresholdAlmostNever As Single = 0.1
@@ -20,6 +21,18 @@ Private Const ThresholdAlmostAlways As Single = 1 - ThresholdAlmostNever
 
 Option Explicit
 Implements IRandomizer
+
+'@Description("Use from the class' default instance to create a randomizer.")
+Public Function Create() As GameRandomizer
+Attribute Create.VB_Description = "Use from the class' default instance to create a randomizer."
+    With New GameRandomizer
+        Set Create = .Self
+    End With
+End Function
+
+Public Property Get Self() As GameRandomizer
+    Set Self = Me
+End Property
 
 Public Property Get Probability(ByVal value As Probability) As Single
     Select Case value

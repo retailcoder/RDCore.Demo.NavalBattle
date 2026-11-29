@@ -6,10 +6,11 @@ Attribute VB_Name = "IGameWindowEvents"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = False
-Attribute VB_Exposed = False
+Attribute VB_Exposed = True
 Attribute VB_Description = "What a game window tells the view that shows it. An interface cannot declare events, so the window calls its listener instead."
 '@Folder("NavalBattle.View.Window")
 '@ModuleDescription("What a game window tells the view that shows it. An interface cannot declare events, so the window calls its listener instead.")
+'@Exposed
 '@Interface
 Option Explicit
 

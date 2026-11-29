@@ -12,8 +12,8 @@ Private Const TwipsPerPoint As Long = 20
 ' once loaded, the form has a cell for each square of both grids, each where BoardLayout places it: the cells of grid 1, row by row, then grid 2's.
 '@TestMethod
 Public Sub Cells_AreLoadedFromTheDesignedCell()
-    Dim SUT As BoardForm
-    Set SUT = New BoardForm
+    Dim SUT As Object
+    Set SUT = Program.NewBoardForm
     Load SUT
     Dim cells As Long
     cells = PlayerGrid.Size * PlayerGrid.Size
@@ -34,8 +34,8 @@ End Sub
 ' once loaded, each picker offers PlayerNames in order: grid 1 picks Human, and grid 2 Merciless AI.
 '@TestMethod
 Public Sub PlayerPickers_OfferEveryPlayer()
-    Dim SUT As BoardForm
-    Set SUT = New BoardForm
+    Dim SUT As Object
+    Set SUT = Program.NewBoardForm
     Load SUT
     Dim names As Variant
     names = PlayerNames
@@ -57,8 +57,8 @@ End Sub
 ' a player picked from the command line shows in its grid's picker, read the way a person types it.
 '@TestMethod
 Public Sub PickedPlayer_ShowsInItsGridsPicker()
-    Dim SUT As BoardForm
-    Set SUT = New BoardForm
+    Dim SUT As Object
+    Set SUT = Program.NewBoardForm
     Load SUT
     Dim window As IGameWindow
     Set window = SUT
@@ -76,8 +76,8 @@ Public Sub FleetStatus_ShowsEveryShipPlaced()
     Set grid = PlayerGrid.Create(PlayerGrid1)
     grid.AddShip Ship.Create(ShipType.Cruiser, Vertical, GridCoord.Create(5, 5))
     grid.AddShip Ship.Create(ShipType.Destroyer, Horizontal, GridCoord.Create(1, 1))
-    Dim SUT As BoardForm
-    Set SUT = New BoardForm
+    Dim SUT As Object
+    Set SUT = Program.NewBoardForm
     Load SUT
     Dim window As IGameWindow
     Set window = SUT

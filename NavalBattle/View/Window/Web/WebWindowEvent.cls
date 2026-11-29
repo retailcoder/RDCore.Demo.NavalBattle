@@ -6,10 +6,11 @@ Attribute VB_Name = "WebWindowEvent"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = False
-Attribute VB_Exposed = False
+Attribute VB_Exposed = True
 Attribute VB_Description = "What the web window tells its page, in the order it happened: its public members are the keys of its JSON object. Kind says what happened, and which of the other members it uses."
 '@Folder("NavalBattle.View.Window.Web")
 '@ModuleDescription("What the web window tells its page, in the order it happened: its public members are the keys of its JSON object. Kind says what happened, and which of the other members it uses.")
+'@Exposed
 Option Explicit
 
 ' the event's number in its game, from 1: the page sends the last one it played, and gets the events after it.

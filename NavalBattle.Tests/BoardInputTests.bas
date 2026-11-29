@@ -231,7 +231,7 @@ Public Sub TakesClicks_WhereAClickDoesSomething()
 End Sub
 
 Private Function Watched(ByRef outInput As BoardInput) As BoardInputRecorder
-    Set outInput = New BoardInput
+    Set outInput = BoardInput.Create
     Dim result As BoardInputRecorder
     Set result = New BoardInputRecorder
     result.Watch outInput

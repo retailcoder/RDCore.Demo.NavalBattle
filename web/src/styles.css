@@ -1,0 +1,191 @@
+:root {
+  --bar: #e4e4e4;
+  --text: #111;
+  --water: rgba(200, 225, 245, 0.55);
+  --line: #fff;
+  --fits: rgba(124, 214, 124, 0.75);
+  --clashes: rgba(240, 128, 128, 0.75);
+  --panel: rgba(255, 255, 255, 0.85);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: var(--text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #4a90c8;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  background: #fff;
+  border-bottom: 1px solid #999;
+  font-weight: 600;
+  min-height: 48px;
+}
+
+.names {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 8px 16px;
+  background: var(--bar);
+  text-align: center;
+}
+
+.sea {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 32px;
+  padding: 32px 16px;
+  background: url('/game-form-background.jpg') center / cover no-repeat;
+}
+
+.grid {
+  border-collapse: collapse;
+  user-select: none;
+}
+
+.grid th {
+  font-size: 12px;
+  font-weight: 400;
+  padding: 2px 6px;
+  color: #222;
+}
+
+.cell {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 2px solid var(--line);
+  background: var(--water);
+  text-align: center;
+  cursor: crosshair;
+}
+
+.cell img {
+  width: 26px;
+  height: 26px;
+  display: block;
+  margin: auto;
+  pointer-events: none;
+}
+
+.cell.fits {
+  background: var(--fits);
+}
+
+.cell.clashes {
+  background: var(--clashes);
+}
+
+.grid.locked .cell {
+  cursor: default;
+}
+
+.side {
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fleet {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fleet li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fleet img {
+  width: 22px;
+  height: 22px;
+}
+
+.fleet li.sunk {
+  opacity: 0.6;
+}
+
+.ready,
+.leave {
+  font: inherit;
+  padding: 6px 18px;
+  border: 1px solid #777;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.ready {
+  align-self: flex-start;
+  font-weight: 600;
+}
+
+.notice {
+  margin: 0;
+  padding: 8px 12px;
+  background: var(--panel);
+  border-radius: 4px;
+}
+
+.start {
+  align-items: center;
+}
+
+.picks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 32px;
+  background: var(--panel);
+  border-radius: 8px;
+}
+
+.picks h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.picks select {
+  font: inherit;
+  margin-left: 8px;
+}
+
+@media (max-width: 720px) {
+  .names {
+    grid-template-columns: 1fr;
+  }
+
+  .cell {
+    width: 26px;
+    height: 26px;
+  }
+
+  .cell img {
+    width: 22px;
+    height: 22px;
+  }
+}

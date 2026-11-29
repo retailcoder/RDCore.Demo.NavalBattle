@@ -71,6 +71,9 @@
         "RelativeUri": "NavalBattle/Tests/WindowViewTests.bas"
       },
       {
+        "RelativeUri": "NavalBattle/Tests/WebGameWindowTests.bas"
+      },
+      {
         "RelativeUri": "NavalBattle/Model/Players/AIPlayer.cls"
       },
       {
@@ -171,6 +174,18 @@
       },
       {
         "RelativeUri": "NavalBattle/View/IGridViewEvents.cls"
+      },
+      {
+        "RelativeUri": "NavalBattle/View/Window/Web/WebWindowEvent.cls"
+      },
+      {
+        "RelativeUri": "NavalBattle/View/Window/Web/WebGameWindow.cls"
+      },
+      {
+        "RelativeUri": "NavalBattle/View/Window/Web/WebGame.bas"
+      },
+      {
+        "RelativeUri": "NavalBattle/View/Window/Web/GamesController.cls"
       },
       {
         "RelativeUri": "NavalBattle/Lib/Dictionary.cls"

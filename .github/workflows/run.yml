@@ -2,7 +2,7 @@
 #
 # Plays the game on the RDCore platform, on Windows and on Linux. The job builds the platform from source
 # (rubberduck-vba/RDCore at RDCORE_REF) with its own PlatformPublish.ps1, so a run plays the game on RDCore's current main,
-# or on the branch, tag or commit the run names (the rdcore-ref input), then:
+# or on the branch, tag or commit the run names (the rdcore-ref input). rdc sits at the platform root, beside rdcore.json. Then:
 #   1. `rdc run --unattended`, AI vs AI with a fixed seed, in the console: the game must play to "Game over" and exit 0.
 #      The command line names both players, so it asks nobody anything and runs unattended; a game against a person
 #      would fail here, as it should. The game is played in its window unless --console says otherwise, and a
@@ -62,7 +62,7 @@ jobs:
 
       - name: Play AI vs AI, twice with the same seed
         run: |
-          $rdc = Join-Path $env:RUNNER_TEMP 'platform/RDCore.CLI' ($IsWindows ? 'rdc.exe' : 'rdc')
+          $rdc = Join-Path $env:RUNNER_TEMP 'platform' ($IsWindows ? 'rdc.exe' : 'rdc')
           $games = foreach ($n in 1, 2) {
             $output = & $rdc run --unattended ./demo -- --console --seed 42 --player1 merciless --player2 fairplay 2>&1 | Out-String
             Write-Host $output
@@ -74,7 +74,7 @@ jobs:
 
       - name: Build the program, and play AI vs AI with it
         run: |
-          $rdc = Join-Path $env:RUNNER_TEMP 'platform/RDCore.CLI' ($IsWindows ? 'rdc.exe' : 'rdc')
+          $rdc = Join-Path $env:RUNNER_TEMP 'platform' ($IsWindows ? 'rdc.exe' : 'rdc')
           $out = Join-Path $env:RUNNER_TEMP 'NavalBattle'
           & $rdc build ./demo -c Release -o $out
           if ($LASTEXITCODE -ne 0) { throw "rdc build exited with $LASTEXITCODE." }
@@ -91,6 +91,6 @@ jobs:
 
       - name: Run the tests
         run: |
-          $rdc = Join-Path $env:RUNNER_TEMP 'platform/RDCore.CLI' ($IsWindows ? 'rdc.exe' : 'rdc')
+          $rdc = Join-Path $env:RUNNER_TEMP 'platform' ($IsWindows ? 'rdc.exe' : 'rdc')
           & $rdc run --unattended ./demo -- --test
           if ($LASTEXITCODE -ne 0) { throw "The tests exited with $LASTEXITCODE." }

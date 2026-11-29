@@ -68,6 +68,8 @@ The game also plays in a web page: a React front end in `web/`, over the game's 
 
 A new game takes a few seconds to start while its machine loads the program. To work on the page, `npm run dev` in `web/` serves it at <http://localhost:5173> and passes its requests on to the host that `RDWEB_HOST` names, `http://localhost:5000` when it is not set. `npm test` runs the page's tests.
 
+The page calls the game's endpoints through a client typed by the host's OpenAPI document. When the controller's endpoints change, `npm run api` in `web/`, with the host running at `http://localhost:5000`, writes their types to `web/src/schema.d.ts` again.
+
 ## See also
 
 - [RDCore](https://github.com/rubberduck-vba/RDCore): the platform, its runtime and its language server

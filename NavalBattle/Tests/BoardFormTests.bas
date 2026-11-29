@@ -6,19 +6,8 @@ Attribute VB_Description = "Tests covering the NavalBattle.BoardForm form, the R
 Option Explicit
 Option Private Module
 
-Private Assert As TestAssert
 ' the form places its controls by BoardLayout's points, 20 twips each.
 Private Const TwipsPerPoint As Long = 20
-
-'@ModuleInitialize
-Public Sub ModuleInitialize()
-    Set Assert = TestAssert
-End Sub
-
-'@ModuleCleanup
-Public Sub ModuleCleanup()
-    Set Assert = Nothing
-End Sub
 
 ' once loaded, the form has a cell for each square of both grids, each where BoardLayout places it: the cells of grid 1, row by row, then grid 2's.
 '@TestMethod

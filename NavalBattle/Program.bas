@@ -9,13 +9,9 @@ Private Const WatchableAIPause As Long = 800
 
 Private controller As IGameController
 
-'@Description("Plays a game: in the RDForms window, else in the console, on every platform; --msforms plays in the Microsoft Forms window instead, to compare the two windows, and --console plays in the console alone. The command line can name the players, --player1 <player> --player2 <player> (Human, Random, Fair-play or Merciless), and fix the random seed so a game can be replayed: --seed <number>. The form opens with the players it names already picked; the console asks for a player it does not name. --test runs the tests instead of a game, in the console. Under --unattended, nobody watches: the computer plays without its pause before each shot.")
+'@Description("Plays a game: in the RDForms window, else in the console, on every platform; --msforms plays in the Microsoft Forms window instead, to compare the two windows, and --console plays in the console alone. The command line can name the players, --player1 <player> --player2 <player> (Human, Random, Fair-play or Merciless), and fix the random seed so a game can be replayed: --seed <number>. The form opens with the players it names already picked; the console asks for a player it does not name. Under --unattended, nobody watches: the computer plays without its pause before each shot.")
 Public Sub Main()
-Attribute Main.VB_Description = "Plays a game: in the RDForms window, else in the console, on every platform; --msforms plays in the Microsoft Forms window instead, to compare the two windows, and --console plays in the console alone. The command line can name the players, --player1 <player> --player2 <player> (Human, Random, Fair-play or Merciless), and fix the random seed so a game can be replayed: --seed <number>. The form opens with the players it names already picked; the console asks for a player it does not name. --test runs the tests instead of a game, in the console. Under --unattended, nobody watches: the computer plays without its pause before each shot."
-    If HasSwitch(Command$, "--test") Then
-        TestRunner.RunAll
-        Exit Sub
-    End If
+Attribute Main.VB_Description = "Plays a game: in the RDForms window, else in the console, on every platform; --msforms plays in the Microsoft Forms window instead, to compare the two windows, and --console plays in the console alone. The command line can name the players, --player1 <player> --player2 <player> (Human, Random, Fair-play or Merciless), and fix the random seed so a game can be replayed: --seed <number>. The form opens with the players it names already picked; the console asks for a player it does not name. Under --unattended, nobody watches: the computer plays without its pause before each shot."
 
     Dim seed As String
     If TryGetArgument(Command$, "--seed", seed) And IsNumeric(seed) Then

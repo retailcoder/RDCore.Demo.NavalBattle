@@ -6,18 +6,6 @@ Attribute VB_Description = "Tests covering the NavalBattle.PlayerGrid class."
 Option Explicit
 Option Private Module
 
-Private Assert As TestAssert
-
-'@ModuleInitialize
-Public Sub ModuleInitialize()
-    Set Assert = TestAssert
-End Sub
-
-'@ModuleCleanup
-Public Sub ModuleCleanup()
-    Set Assert = Nothing
-End Sub
-
 '@TestMethod
 Public Sub CanAddShipInsideGridBoundaries_ReturnsTrue()
     Dim position As GridCoord

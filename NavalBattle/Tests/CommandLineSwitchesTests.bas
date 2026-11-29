@@ -6,18 +6,6 @@ Attribute VB_Description = "Tests covering the NavalBattle.CommandLineSwitches m
 Option Explicit
 Option Private Module
 
-Private Assert As TestAssert
-
-'@ModuleInitialize
-Public Sub ModuleInitialize()
-    Set Assert = TestAssert
-End Sub
-
-'@ModuleCleanup
-Public Sub ModuleCleanup()
-    Set Assert = Nothing
-End Sub
-
 '@TestMethod
 Public Sub RuntimeSwitchBefore_TheSeedIsRead()
     Dim seed As String

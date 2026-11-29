@@ -6,19 +6,12 @@ Attribute VB_Description = "Tests covering the NavalBattle.StandardGameControlle
 Option Explicit
 Option Private Module
 
-Private Assert As TestAssert
 ' the controller of a game a person plays: it outlives the test's first steps, since the person plays it a step at a time.
 Private personGame As IGameController
-
-'@ModuleInitialize
-Public Sub ModuleInitialize()
-    Set Assert = TestAssert
-End Sub
 
 '@ModuleCleanup
 Public Sub ModuleCleanup()
     Set personGame = Nothing
-    Set Assert = Nothing
 End Sub
 
 '@TestMethod

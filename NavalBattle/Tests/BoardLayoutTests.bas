@@ -6,18 +6,6 @@ Attribute VB_Description = "Tests covering the NavalBattle.BoardLayout module."
 Option Explicit
 Option Private Module
 
-Private Assert As TestAssert
-
-'@ModuleInitialize
-Public Sub ModuleInitialize()
-    Set Assert = TestAssert
-End Sub
-
-'@ModuleCleanup
-Public Sub ModuleCleanup()
-    Set Assert = Nothing
-End Sub
-
 '@TestMethod
 Public Sub StatusBar_ShowsOnlyItsBottomBorder()
     ' the bar starts past the window's top, left and right edges, and ends inside it.

@@ -9,18 +9,6 @@ Option Private Module
 ' the error a forms host that cannot start raises on macOS (E_FAIL).
 Private Const StartFailed As Long = &H80004005
 
-Private Assert As TestAssert
-
-'@ModuleInitialize
-Public Sub ModuleInitialize()
-    Set Assert = TestAssert
-End Sub
-
-'@ModuleCleanup
-Public Sub ModuleCleanup()
-    Set Assert = Nothing
-End Sub
-
 '@TestMethod
 Public Sub WindowFailingBeforeItOpens_TryPlayReturnsFalse_WithTheError()
     Dim window As FailingWindow

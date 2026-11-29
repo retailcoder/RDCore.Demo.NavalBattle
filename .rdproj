@@ -17,12 +17,6 @@
         "RelativeUri": "NavalBattle/Controller/StandardGameController.cls"
       },
       {
-        "RelativeUri": "NavalBattle/Tests/Framework/TestAssert.cls"
-      },
-      {
-        "RelativeUri": "NavalBattle/Tests/Framework/TestRunner.bas"
-      },
-      {
         "RelativeUri": "NavalBattle/Tests/PlayerGridTests.bas"
       },
       {
@@ -185,6 +179,9 @@
       },
       {
         "Name": "VBRUN"
+      },
+      {
+        "Name": "RDTest"
       }
     ],
     "OtherFiles": [],

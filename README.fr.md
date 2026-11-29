@@ -68,7 +68,7 @@ Le jeu se joue aussi dans une page web : une interface React dans `web/`, par-de
 
 Une nouvelle partie prend quelques secondes à démarrer, le temps que sa machine charge le programme. Pour travailler sur la page, `npm run dev` dans `web/` la sert à <http://localhost:5173> et passe ses requêtes à l'hôte que nomme `RDWEB_HOST`, `http://localhost:5000` s'il n'est pas défini. `npm test` exécute les tests de la page.
 
-La page appelle les points de terminaison du jeu par un client typé par le document OpenAPI de l'hôte. Quand les points de terminaison du contrôleur changent, `npm run api` dans `web/`, l'hôte en marche à `http://localhost:5000`, réécrit leurs types dans `web/src/schema.d.ts`.
+La page appelle les points de terminaison du jeu par un client typé par le document OpenAPI de l'hôte. Quand les points de terminaison du contrôleur changent, `npm run api` dans `web/`, l'hôte en marche à `http://localhost:5000` et servant le document (`--RDWeb:OpenApi true` ajouté à la commande de l'étape 3), réécrit leurs types dans `web/src/schema.d.ts`.
 
 ## Voir aussi
 

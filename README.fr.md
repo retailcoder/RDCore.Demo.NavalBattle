@@ -74,7 +74,7 @@ La page appelle les points de terminaison du jeu par un client typé par le docu
 
 - [RDCore](https://github.com/rubberduck-vba/RDCore) : la plateforme, son _runtime_ et son serveur de langage
 - [RDCore.Forms](https://github.com/rubberduck-vba/RDCore.Forms) : RDForms, la bibliothèque de formulaires avec laquelle s'affiche la fenêtre du jeu
-- [RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web) : l'hôte qui sert le contrôleur du jeu à sa page web
+- [RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web) : le cadriciel web dont l'hôte sert le contrôleur du jeu à sa page web
 - [Code de conduite](https://github.com/rubberduck-vba/RDCore/blob/main/CODE_OF_CONDUCT.fr.md)
 - [Contribuer](https://github.com/rubberduck-vba/RDCore/blob/main/CONTRIBUTING.md) : ouvert aux individus selon le [CLA de RDCore](https://github.com/rubberduck-vba/RDCore/blob/main/CLA.fr.md), une seule signature pour tous les dépôts de RDCore; les contributions corporatives sont prévues
 

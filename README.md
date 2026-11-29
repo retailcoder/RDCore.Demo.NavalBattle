@@ -74,7 +74,7 @@ The page calls the game's endpoints through a client typed by the host's OpenAPI
 
 - [RDCore](https://github.com/rubberduck-vba/RDCore): the platform, its runtime and its language server
 - [RDCore.Forms](https://github.com/rubberduck-vba/RDCore.Forms): RDForms, the form toolkit the game's window is shown with
-- [RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web): the host that serves the game's controller to its web page
+- [RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web): the web framework whose host serves the game's controller to its web page
 - [Code of Conduct](https://github.com/rubberduck-vba/RDCore/blob/main/CODE_OF_CONDUCT.md)
 - [Contributing](https://github.com/rubberduck-vba/RDCore/blob/main/CONTRIBUTING.md): open to individuals under the [RDCore CLA](https://github.com/rubberduck-vba/RDCore/blob/main/CLA.md), one signature for every RDCore repository; corporate contributions are planned
 

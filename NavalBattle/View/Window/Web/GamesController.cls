@@ -13,6 +13,8 @@ Attribute VB_Description = "The endpoints of the web page's game, under api/game
 '@Controller("api/games/{game}")
 '@KeptMachine("game")
 Option Explicit
+Implements RDWeb.IController
+Implements RDWeb.IErrorHook
 
 '@Description("Starts the game of a new key, with the given players picked, and answers its first events.")
 '@HttpPost("new")
@@ -68,3 +70,12 @@ Attribute CloseGame.VB_Description = "The person leaves the game: the game is to
     WebGame.Window.CloseWindow
     End
 End Sub
+
+'@Description("A request the game cannot play, such as a cell off its grid, raises a run-time error: the page is answered a 400 with the error, and any other error is the host's 500.")
+Private Function IErrorHook_OnError(ByVal request As RDWeb.RequestContext, ByVal number As Long, ByVal description As String) As RDWeb.Result
+Attribute IErrorHook_OnError.VB_Description = "A request the game cannot play, such as a cell off its grid, raises a run-time error: the page is answered a 400 with the error, and any other error is the host's 500."
+    Select Case number
+        Case 5, 9
+            Set IErrorHook_OnError = RDWeb.Results.BadRequest("The game cannot play " & request.Path & ": " & description)
+    End Select
+End Function

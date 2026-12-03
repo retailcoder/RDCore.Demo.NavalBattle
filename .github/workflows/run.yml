@@ -2,7 +2,9 @@
 #
 # Plays the game on the RDCore platform, on Windows and on Linux. The job builds the platform from source
 # (rubberduck-vba/RDCore at RDCORE_REF) with its own PlatformPublish.ps1, so a run plays the game on RDCore's current main,
-# or on the branch, tag or commit the run names (the rdcore-ref input). rdc sits at the platform root, beside rdcore.json. Then:
+# or on the branch, tag or commit the run names (the rdcore-ref input). rdc sits at the platform root, beside rdcore.json. The
+# game's project references the RDWeb library of the RDCore.Web extension, so the job publishes the extension into the platform
+# too (rubberduck-vba/RDCore.Web at RDCORE_WEB_REF, its PublishExtension.ps1). Then:
 #   1. `rdc run --unattended`, AI vs AI with a fixed seed, in the console: the game must play to "Game over" and exit 0.
 #      The command line names both players, so it asks nobody anything and runs unattended; a game against a person
 #      would fail here, as it should. The game is played in its window unless --console says otherwise, and a
@@ -22,12 +24,16 @@ on:
       rdcore-ref:
         description: The RDCore branch, tag or commit to build the platform from
         default: main
+      rdcore-web-ref:
+        description: The RDCore.Web branch, tag or commit to publish the RDWeb extension from
+        default: main
 
 permissions:
   contents: read
 
 env:
   RDCORE_REF: ${{ inputs.rdcore-ref || 'main' }}
+  RDCORE_WEB_REF: ${{ inputs.rdcore-web-ref || 'main' }}
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
 
@@ -53,12 +59,21 @@ jobs:
           ref: ${{ env.RDCORE_REF }}
           path: rdcore
 
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: rubberduck-vba/RDCore.Web
+          ref: ${{ env.RDCORE_WEB_REF }}
+          path: rdcore-web
+
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: 11.0
 
       - name: Build the RDCore platform
         run: ./rdcore/PlatformPublish.ps1 -Silent -Configuration Release -PlatformRoot "$env:RUNNER_TEMP/platform"
+
+      - name: Publish the RDWeb extension into the platform
+        run: ./rdcore-web/PublishExtension.ps1 -PlatformRoot "$env:RUNNER_TEMP/platform"
 
       - name: Play AI vs AI, twice with the same seed
         run: |

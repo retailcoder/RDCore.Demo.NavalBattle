@@ -25,7 +25,7 @@ Le jeu n'a pas de version publiée : il s'exécute à partir des sources de ce d
 Le jeu s'exécute avec `rdc`, la ligne de commande de RDCore, compilée à partir du référentiel [RDCore](https://github.com/rubberduck-vba/RDCore). Son contrôleur web utilise la bibliothèque `RDWeb` de l'extension [RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web), que le projet référence par son nom : `PublishExtension.ps1 -PlatformRoot <le dossier de la plateforme>`, à partir du référentiel RDCore.Web, publie l'extension dans la plateforme. À partir du dossier de ce référentiel :
 
 ```
-rdc run .
+rdc run NavalBattle
 ```
 
 Le jeu ouvre une fenêtre avec les deux grilles. Choisissez qui joue chaque grille, Human ou l'un des joueurs de l'ordinateur, puis cliquez sur **Ready**. Une personne place ses cinq navires sur sa propre grille : pointez une case pour y déplacer le navire, cliquez avec le bouton droit pour le tourner, et cliquez pour le placer. Cliquez de nouveau sur **Ready**, puis tirez sur l'autre grille en cliquant sur ses cases. Quand l'ordinateur joue les deux grilles, toute la partie se déroule dans la fenêtre. Fermer la fenêtre termine la partie. Avec `--console` (voir plus bas), le jeu se joue plutôt dans la console.
@@ -35,19 +35,19 @@ Dans la console, le jeu demande qui joue chaque grille : Human, Random, Fair-pla
 Après le chemin, `--player1 <joueur>` et `--player2 <joueur>` nomment les joueurs (la fenêtre s'ouvre avec ces joueurs déjà choisis), `--msforms` fait jouer dans la fenêtre Microsoft Forms à la place, sous Windows, pour comparer les deux fenêtres, `--console` fait jouer dans la console, et `--seed <nombre>` fixe la graine aléatoire, pour qu'une partie puisse être rejouée coup pour coup :
 
 ```
-rdc run . --player1 merciless --player2 fairplay --seed 42
+rdc run NavalBattle --player1 merciless --player2 fairplay --seed 42
 ```
 
-`--test` exécute les tests de `NavalBattle/Tests/` au lieu d'une partie. Il affiche le résultat de chaque test et un décompte, et se termine avec le code 1 quand un test échoue :
+Les tests unitaires du jeu sont un projet à part, `NavalBattle.Tests/`, qui référence le projet du jeu et la bibliothèque `RDTest` de l'extension [RDCore.UnitTesting](https://github.com/rubberduck-vba/RDCore.UnitTesting), publiée dans la plateforme comme RDCore.Web. `rdc test` les exécute, et se termine avec le code 1 quand un test échoue :
 
 ```
-rdc run . --test
+rdc test NavalBattle.Tests
 ```
 
 `--unattended` avant le chemin exécute la partie sans personne pour la regarder. `rdc` donne aussi l'option au jeu, et l'ordinateur tire sans la pause qu'il prend avant chaque tir. Personne ne répond non plus aux boîtes de dialogue : une partie sans surveillance se joue donc dans la console, avec les deux joueurs nommés :
 
 ```
-rdc run --unattended . --console --player1 merciless --player2 fairplay
+rdc run --unattended NavalBattle --console --player1 merciless --player2 fairplay
 ```
 
 ![La fenêtre du jeu, où l'ordinateur joue les deux grilles : un tir réussi étourdit le gros canard du navire touché.](./assets/game-form-screenshot.png)
@@ -56,12 +56,12 @@ rdc run --unattended . --console --player1 merciless --player2 fairplay
 
 Le jeu se joue aussi dans une page web : une interface React dans `web/`, par-dessus le contrôleur du jeu, que sert [RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web). Chaque partie s'exécute sur une machine qui lui est propre, gardée pour elle tant qu'elle se joue. Il faut `rdc`, l'hôte de RDCore.Web (`RDCore.Web.Host`, dans le dossier `Extensions/RDCore.Web/` de la plateforme une fois l'extension publiée) et [Node.js](https://nodejs.org/). À partir du dossier de ce référentiel :
 
-1. `rdc compose .` écrit le programme du jeu dans `bin/Debug/NavalBattle.rdcomposition`.
+1. `rdc compose NavalBattle` écrit le programme du jeu dans `NavalBattle/bin/Debug/NavalBattle.rdcomposition`.
 2. `npm install`, puis `npm run build`, dans `web/` écrit la page dans `web/dist/`.
 3. L'hôte sert les deux :
 
    ```
-   RDCore.Web.Host --RDWeb:Composition bin/Debug/NavalBattle.rdcomposition --webroot web/dist --urls http://localhost:5000
+   RDCore.Web.Host --RDWeb:Composition NavalBattle/bin/Debug/NavalBattle.rdcomposition --webroot web/dist --urls http://localhost:5000
    ```
 
 4. Ouvrez <http://localhost:5000>, choisissez qui joue chaque grille, puis cliquez sur **New game**. La partie se joue comme dans sa fenêtre. **Leave the game** la termine.
@@ -75,6 +75,7 @@ La page appelle les points de terminaison du jeu par un client typé par le docu
 - [RDCore](https://github.com/rubberduck-vba/RDCore) : la plateforme, son _runtime_ et son serveur de langage
 - [RDCore.Forms](https://github.com/rubberduck-vba/RDCore.Forms) : RDForms, la bibliothèque de formulaires avec laquelle s'affiche la fenêtre du jeu
 - [RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web) : le cadriciel web dont l'hôte sert le contrôleur du jeu à sa page web
+- [RDCore.UnitTesting](https://github.com/rubberduck-vba/RDCore.UnitTesting) : l'extension de tests unitaires, dont la bibliothèque `RDTest` sert à écrire les tests du jeu
 - [Code de conduite](https://github.com/rubberduck-vba/RDCore/blob/main/CODE_OF_CONDUCT.fr.md)
 - [Contribuer](https://github.com/rubberduck-vba/RDCore/blob/main/CONTRIBUTING.md) : ouvert aux individus selon le [CLA de RDCore](https://github.com/rubberduck-vba/RDCore/blob/main/CLA.fr.md), une seule signature pour tous les dépôts de RDCore; les contributions corporatives sont prévues
 

@@ -25,7 +25,7 @@ There is no release: the game runs from this repository's source, with an `rdc` 
 The game runs with `rdc`, the RDCore command line, built from the [RDCore](https://github.com/rubberduck-vba/RDCore) repository. Its web controller uses the `RDWeb` library of the [RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web) extension, which the project references by name: `PublishExtension.ps1 -PlatformRoot <the platform's folder>`, from the RDCore.Web repository, publishes the extension into the platform. From the folder of this repository:
 
 ```
-rdc run .
+rdc run NavalBattle
 ```
 
 The game opens a window with both grids. Pick who plays each grid, Human or one of the computer's players, then click **Ready**. A person places their five ships on their own grid: point at a cell to move the ship there, right-click to turn it, and click to place it. Click **Ready** again, then fire at the other grid by clicking its cells. When the computer plays both grids, the whole game plays out in the window. Closing the window ends the game. With `--console` (see below), the game plays in the console instead.
@@ -35,19 +35,19 @@ In the console, the game asks who plays each grid: Human, Random, Fair-play or M
 After the path, `--player1 <player>` and `--player2 <player>` name the players (the window opens with them already picked), `--msforms` plays in the Microsoft Forms window instead, on Windows, to compare the two windows, `--console` plays in the console, and `--seed <number>` fixes the random seed, so that a game can be played again move for move:
 
 ```
-rdc run . --player1 merciless --player2 fairplay --seed 42
+rdc run NavalBattle --player1 merciless --player2 fairplay --seed 42
 ```
 
-`--test` runs the tests in `NavalBattle/Tests/` instead of a game. It prints each test's outcome and a count, and exits 1 when a test fails:
+The game's unit tests are a project of their own, `NavalBattle.Tests/`, which references the game's project and the `RDTest` library of the [RDCore.UnitTesting](https://github.com/rubberduck-vba/RDCore.UnitTesting) extension, published into the platform as RDCore.Web is. `rdc test` runs them, and exits 1 when a test fails:
 
 ```
-rdc run . --test
+rdc test NavalBattle.Tests
 ```
 
 `--unattended` before the path runs the game with nobody to watch it. `rdc` gives the switch to the game as well, and the computer shoots without the pause it takes before each shot. Nobody answers a dialog either, so an unattended game plays in the console, with both players named:
 
 ```
-rdc run --unattended . --console --player1 merciless --player2 fairplay
+rdc run --unattended NavalBattle --console --player1 merciless --player2 fairplay
 ```
 
 ![The game form, with the computer playing both grids: a hit makes the big duck of its ship dizzy.](./assets/game-form-screenshot.png)
@@ -56,12 +56,12 @@ rdc run --unattended . --console --player1 merciless --player2 fairplay
 
 The game also plays in a web page: a React front end in `web/`, over the game's controller, which [RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web) serves. Each game runs on a machine of its own, kept for it while it plays. It takes `rdc`, the RDCore.Web host (`RDCore.Web.Host`, in the platform's `Extensions/RDCore.Web/` folder once the extension is published) and [Node.js](https://nodejs.org/). From the folder of this repository:
 
-1. `rdc compose .` writes the game's program to `bin/Debug/NavalBattle.rdcomposition`.
+1. `rdc compose NavalBattle` writes the game's program to `NavalBattle/bin/Debug/NavalBattle.rdcomposition`.
 2. `npm install`, then `npm run build`, in `web/` writes the page to `web/dist/`.
 3. The host serves both:
 
    ```
-   RDCore.Web.Host --RDWeb:Composition bin/Debug/NavalBattle.rdcomposition --webroot web/dist --urls http://localhost:5000
+   RDCore.Web.Host --RDWeb:Composition NavalBattle/bin/Debug/NavalBattle.rdcomposition --webroot web/dist --urls http://localhost:5000
    ```
 
 4. Open <http://localhost:5000>, pick who plays each grid, and click **New game**. The game plays as it does in its window. **Leave the game** ends it.
@@ -75,6 +75,7 @@ The page calls the game's endpoints through a client typed by the host's OpenAPI
 - [RDCore](https://github.com/rubberduck-vba/RDCore): the platform, its runtime and its language server
 - [RDCore.Forms](https://github.com/rubberduck-vba/RDCore.Forms): RDForms, the form toolkit the game's window is shown with
 - [RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web): the web framework whose host serves the game's controller to its web page
+- [RDCore.UnitTesting](https://github.com/rubberduck-vba/RDCore.UnitTesting): the unit testing extension, whose `RDTest` library the game's tests are written with
 - [Code of Conduct](https://github.com/rubberduck-vba/RDCore/blob/main/CODE_OF_CONDUCT.md)
 - [Contributing](https://github.com/rubberduck-vba/RDCore/blob/main/CONTRIBUTING.md): open to individuals under the [RDCore CLA](https://github.com/rubberduck-vba/RDCore/blob/main/CLA.md), one signature for every RDCore repository; corporate contributions are planned
 

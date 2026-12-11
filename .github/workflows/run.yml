@@ -1,12 +1,12 @@
 # NavalBattle: Run
 #
 # Plays the game and runs its RD-VBA unit tests on the RDCore platform, on Windows and on Linux. The job builds the platform from
-# source (rubberduck-vba/RDCore at RDCORE_REF) with its own PlatformPublish.ps1, and the unit testing extension from source
-# (rubberduck-vba/RDCore.UnitTesting at UNITTESTING_REF) with its PublishExtension.ps1, into the platform's Extensions folder. So a
-# run plays the game on their current main, or on the branches, tags or commits the run names (the rdcore-ref and unittesting-ref
-# inputs). The workspace has two projects: the game, in NavalBattle/, and its tests, in NavalBattle.Tests/, which reference the
-# extension's RDTest library and the game's project. The game references no extension, so it plays and builds before the extension
-# is installed. rdc sits at the platform root, beside rdcore.json. Then:
+# source (rubberduck-vba/RDCore at RDCORE_REF) with its own PlatformPublish.ps1, and two extensions from source into the platform's
+# Extensions folder with their PublishExtension.ps1: RDCore.Web (rubberduck-vba/RDCore.Web at RDCORE_WEB_REF), whose RDWeb library
+# the game's project references, and the unit testing extension (rubberduck-vba/RDCore.UnitTesting at UNITTESTING_REF). So a run
+# plays the game on their current main, or on the branches, tags or commits the run names (the rdcore-ref, rdcore-web-ref and
+# unittesting-ref inputs). The workspace has two projects: the game, in NavalBattle/, and its tests, in NavalBattle.Tests/, which
+# reference the extension's RDTest library and the game's project. rdc sits at the platform root, beside rdcore.json. Then:
 #   1. `rdc run --unattended`, AI vs AI with a fixed seed, in the console: the game must play to "Game over" and exit 0.
 #      The command line names both players, so it asks nobody anything and runs unattended; a game against a person
 #      would fail here, as it should. The game is played in its window unless --console says otherwise, and a
@@ -32,6 +32,9 @@ on:
       unittesting-ref:
         description: The RDCore.UnitTesting branch, tag or commit to build the unit testing extension from
         default: main
+      rdcore-web-ref:
+        description: The RDCore.Web branch, tag or commit to publish the RDWeb extension from
+        default: main
 
 permissions:
   contents: read
@@ -39,6 +42,7 @@ permissions:
 env:
   RDCORE_REF: ${{ inputs.rdcore-ref || 'main' }}
   UNITTESTING_REF: ${{ inputs.unittesting-ref || 'main' }}
+  RDCORE_WEB_REF: ${{ inputs.rdcore-web-ref || 'main' }}
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
 
@@ -70,12 +74,21 @@ jobs:
           ref: ${{ env.UNITTESTING_REF }}
           path: unittesting
 
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: rubberduck-vba/RDCore.Web
+          ref: ${{ env.RDCORE_WEB_REF }}
+          path: rdcore-web
+
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: 11.0
 
       - name: Build the RDCore platform
         run: ./rdcore/PlatformPublish.ps1 -Silent -Configuration Release -PlatformRoot "$env:RUNNER_TEMP/platform"
+
+      - name: Publish the RDWeb extension into the platform
+        run: ./rdcore-web/PublishExtension.ps1 -PlatformRoot "$env:RUNNER_TEMP/platform"
 
       - name: Play AI vs AI, twice with the same seed
         run: |

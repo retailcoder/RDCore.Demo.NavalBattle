@@ -22,7 +22,7 @@ There is no release: the game runs from this repository's source, with an `rdc` 
 
 ## Running the game
 
-The game runs with `rdc`, the RDCore command line, built from the [RDCore](https://github.com/rubberduck-vba/RDCore) repository. From the folder of this repository:
+The game runs with `rdc`, the RDCore command line, built from the [RDCore](https://github.com/rubberduck-vba/RDCore) repository. Its web controller uses the `RDWeb` library of the [RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web) extension, which the project references by name: `PublishExtension.ps1 -PlatformRoot <the platform's folder>`, from the RDCore.Web repository, publishes the extension into the platform. From the folder of this repository:
 
 ```
 rdc run .
@@ -54,7 +54,7 @@ rdc run --unattended . --console --player1 merciless --player2 fairplay
 
 ### In a web page
 
-The game also plays in a web page: a React front end in `web/`, over the game's controller, which [RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web) serves. Each game runs on a machine of its own, kept for it while it plays. It takes `rdc`, the RDCore.Web host (`RDCore.Web.Host`, built from the RDCore.Web repository) and [Node.js](https://nodejs.org/). From the folder of this repository:
+The game also plays in a web page: a React front end in `web/`, over the game's controller, which [RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web) serves. Each game runs on a machine of its own, kept for it while it plays. It takes `rdc`, the RDCore.Web host (`RDCore.Web.Host`, in the platform's `Extensions/RDCore.Web/` folder once the extension is published) and [Node.js](https://nodejs.org/). From the folder of this repository:
 
 1. `rdc compose .` writes the game's program to `bin/Debug/NavalBattle.rdcomposition`.
 2. `npm install`, then `npm run build`, in `web/` writes the page to `web/dist/`.

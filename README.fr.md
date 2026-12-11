@@ -22,7 +22,7 @@ Le jeu n'a pas de version publiée : il s'exécute à partir des sources de ce d
 
 ## Lancer le jeu
 
-Le jeu s'exécute avec `rdc`, la ligne de commande de RDCore, compilée à partir du référentiel [RDCore](https://github.com/rubberduck-vba/RDCore). À partir du dossier de ce référentiel :
+Le jeu s'exécute avec `rdc`, la ligne de commande de RDCore, compilée à partir du référentiel [RDCore](https://github.com/rubberduck-vba/RDCore). Son contrôleur web utilise la bibliothèque `RDWeb` de l'extension [RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web), que le projet référence par son nom : `PublishExtension.ps1 -PlatformRoot <le dossier de la plateforme>`, à partir du référentiel RDCore.Web, publie l'extension dans la plateforme. À partir du dossier de ce référentiel :
 
 ```
 rdc run .
@@ -54,7 +54,7 @@ rdc run --unattended . --console --player1 merciless --player2 fairplay
 
 ### Dans une page web
 
-Le jeu se joue aussi dans une page web : une interface React dans `web/`, par-dessus le contrôleur du jeu, que sert [RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web). Chaque partie s'exécute sur une machine qui lui est propre, gardée pour elle tant qu'elle se joue. Il faut `rdc`, l'hôte de RDCore.Web (`RDCore.Web.Host`, compilé à partir du référentiel RDCore.Web) et [Node.js](https://nodejs.org/). À partir du dossier de ce référentiel :
+Le jeu se joue aussi dans une page web : une interface React dans `web/`, par-dessus le contrôleur du jeu, que sert [RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web). Chaque partie s'exécute sur une machine qui lui est propre, gardée pour elle tant qu'elle se joue. Il faut `rdc`, l'hôte de RDCore.Web (`RDCore.Web.Host`, dans le dossier `Extensions/RDCore.Web/` de la plateforme une fois l'extension publiée) et [Node.js](https://nodejs.org/). À partir du dossier de ce référentiel :
 
 1. `rdc compose .` écrit le programme du jeu dans `bin/Debug/NavalBattle.rdcomposition`.
 2. `npm install`, puis `npm run build`, dans `web/` écrit la page dans `web/dist/`.
